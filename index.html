@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Appel</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#24524e;color:#fff;font:18px/1.4 -apple-system,system-ui,sans-serif;text-align:center}
+main{padding:24px;width:100%;max-width:420px;box-sizing:border-box}
+a{display:block;background:#f2a93b;color:#1d2b1c;text-decoration:none;border-radius:22px;padding:28px 16px;font-size:26px;font-weight:700}
+p{color:#d5eadc;margin:20px 0 0}
+</style>
+</head>
+<body>
+<main><a id="a" hidden></a><p id="p">Aucun numéro à appeler.</p></main>
+<script>
+// Le numéro arrive après le # : cette partie de l'adresse n'est jamais envoyée au site.
+function go(){
+  var n=decodeURIComponent(location.hash.slice(1)).replace(/[^\d+]/g,'');
+  var a=document.getElementById('a'),p=document.getElementById('p');
+  if(!/^\+?\d{8,15}$/.test(n)){a.hidden=true;p.textContent='Aucun numéro à appeler.';return}
+  a.href='tel:'+n;a.textContent='Appeler '+n;a.hidden=false;
+  p.textContent='Si l’appel ne se propose pas tout seul, touche le bouton.';
+  location.href='tel:'+n;
+}
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
